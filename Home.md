@@ -20,14 +20,14 @@ The **GAIT (GraphQL API Interactive Tool)** project aims to develop a web-based 
 - Integration with **Google Speech-to-Text API** enables users to speak their queries, which are then converted into text for processing.
 
 ### 🔗 **Shareable Resources**
-- Each resource (e.g., query result) is assigned a **unique URL and QR code**, making it easy for users to share results with others.
+- Each resource (e.g., query result) is assigned a **unique URL**, making it easy for users to share results with others.
 
 ### 💻 **User-Friendly Interface**
 - The frontend is built as a **Single-Page Application (SPA) using React**, providing a smooth and responsive user experience.
 - Users can **view query history, bookmark frequently used queries, and download results**.
 
 ### 🚀 **Integration with Public GraphQL APIs**
-- The tool is designed to work with **public GraphQL APIs** (e.g., **GitHub API, SpaceX API**), allowing users to explore and retrieve data effortlessly.
+- The tool is designed to work with **public GraphQL APIs** (e.g., **Countries API, SpaceX API, TMDB API**), allowing users to explore and retrieve data effortlessly.
 
 ---
 
@@ -63,5 +63,5 @@ The **GAIT** project bridges the gap between **natural language interaction and 
 ---
 
 ### 🏷️ **Tags**
-`project` `infoiasi` `wade` `web`
+`project` `infoiasi` `wade` `web` `graphql` `rdf` `react` `express` `python` `apis`
 
