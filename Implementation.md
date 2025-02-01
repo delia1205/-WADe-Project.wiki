@@ -66,6 +66,10 @@ The sequence diagram below outlines the end-to-end flow of a user query in the G
 
 ---
 
+## Use Case Diagram
+
+![usecase](https://github.com/user-attachments/assets/b6688a94-2784-493b-8f30-8cff5c67451e)
+
 ### **Workflow Summary**
 1. The user logs in and submits a query via voice or text.
 2. The system processes the input, translating it if necessary, and generates a GraphQL query.
