@@ -1,4 +1,6 @@
-## Implementation
+# GAIT Project Wiki - by A&D Web Solutions
+
+
 - How the system was built:
   - Frontend: React Application.
   - Backend: Query Generator API, Integrator API.
