@@ -1,7 +1,57 @@
 # GAIT Project Wiki - by A&D Web Solutions
 
 
-- High-level architecture diagram.
-- Component descriptions (React Application, Query Generator API, Integrator API, etc.).
-- Tags: project, infoiasi, wade, web
+The architecture of GAIT follows a **service-oriented** approach, designed to process natural language queries and interact with multiple GraphQL APIs efficiently. The system consists of several core components that work together to transform user inputs into structured GraphQL queries and return meaningful results.
+
+#### General Architecure Diagram:
+![general-architecture](https://github.com/user-attachments/assets/5e4530ed-ab36-48ee-9d15-674ec4e6bf19)
+
+### **High-Level System Overview**
+The GAIT system is composed of three major layers: **User Interface (UI), Processing Layer, and API Integration Layer**.
+
+1. **User Interface (UI)**
+   - Built as a **React-based Single Page Application (SPA)**.
+   - Accepts both **text and voice input** for querying GraphQL APIs.
+   - Displays formatted responses received from the backend.
+
+2. **Processing Layer**
+   - **Natural Language Understanding (NLU) Module**: Processes user queries, extracts intent, and translates them into structured formats.
+   - **GraphQL Introspection Service**: Analyzes and retrieves the schema of target GraphQL APIs to understand available queries and data structures.
+   - **Query Generator**: Constructs valid GraphQL queries based on the extracted intent and API schema.
+   - **Result Formatter**: Processes and structures API responses into a user-friendly format before sending them to the UI.
+
+3. **API Integration Layer**
+   - **API Integrator**: Manages requests to external GraphQL APIs, ensuring efficient data retrieval and error handling.
+   - **Authentication Module**: Handles user authentication where necessary for accessing restricted GraphQL endpoints.
+   - **External APIs**: Includes services such as **Google Speech-to-Text API** (for voice input processing) and **Google Translate API** (for multi-lingual support).
+
+### **System Workflow**
+1. **User Input Processing**
+   - The user submits a query via text or voice.
+   - If voice input is used, it is converted to text using the **Google Speech-to-Text API**.
+   - If the input language is different from English, the **Google Translate API** translates it before processing.
+
+2. **Query Generation**
+   - The **NLU Module** extracts key information and determines the user’s intent.
+   - The **GraphQL Introspection Service** retrieves API schema details.
+   - The **Query Generator** constructs a valid GraphQL query based on the API schema and user intent.
+
+3. **Data Retrieval & Response Formatting**
+   - The **API Integrator** sends the query to the target **GraphQL API**.
+   - The API response is processed by the **Result Formatter**, structuring it into a readable format.
+   - The formatted result is displayed on the UI.
+
+### **Key Architectural Benefits**
+- **Modular and Scalable**: The service-oriented architecture allows easy integration with new GraphQL APIs and additional NLP improvements.
+- **Multi-Lingual Support**: The integration with Google Translate API ensures accessibility for a global user base.
+- **Flexible Input Handling**: Supports both text and voice-based interactions for a seamless user experience.
+- **Efficient Query Processing**: The introspection service ensures that GraphQL queries are constructed dynamically and accurately.
+
+By following this architecture, GAIT provides an **intuitive, intelligent, and flexible** way for users to interact with GraphQL APIs using natural language.
+
+---
+
+### **Tags**
+`project` `infoiasi` `wade` `web` `system` `diagrams` `usecase` `sequence` `c4model` `flow`
+
 
