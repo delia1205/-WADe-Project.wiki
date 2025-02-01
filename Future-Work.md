@@ -63,7 +63,7 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 ---
 
 By implementing these future enhancements, GAIT can evolve into a more powerful, flexible, and user-friendly platform. These improvements will not only enhance the system’s technical capabilities but also broaden its appeal to a wider range of users, from developers to non-technical professionals.
----
+
 
 ## **Tags**
 `project` `infoiasi` `wade` `web` `graphql` `queries` `rdf` `gait` `ai` 
