@@ -1,6 +1,5 @@
 # GAIT Project Wiki - by A&D Web Solutions
 
-# Home
 
 ## **Overview of the GAIT (GraphQL API Interactive Tool) Project**
 The **GAIT (GraphQL API Interactive Tool)** project aims to develop a web-based tool that enables users to interact with GraphQL APIs using natural language constructs (text or voice). The tool simplifies the process of querying GraphQL APIs by abstracting the complexity of writing GraphQL queries manually. Instead, users can express their requests in natural language, and the system will automatically generate and execute the corresponding GraphQL queries.
