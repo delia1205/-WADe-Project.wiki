@@ -7,7 +7,7 @@ During the development of GAIT, several challenges were encountered, requiring i
 One of the primary difficulties was ensuring that the system correctly interprets natural language queries and maps them to valid GraphQL queries. Misinterpretation of user intent could lead to incorrect or failed API requests.
 
 **Solution:**
-To address this, we implemented a **Natural Language Understanding (NLU) module** that leverages machine learning models trained on diverse datasets. Additionally, the system incorporates **GraphQL Introspection** to better understand the API schema and refine query generation based on actual API structures.
+To address this, we integrated a **Natural Language Understanding (NLU) module** that leverages machine learning models trained on diverse datasets.
 
 ### **Challenge: Multi-Lingual Support**
 Handling multiple languages posed a challenge in both query processing and response interpretation. Different languages have unique structures that could affect translation accuracy. As a **solution**, we integrated **Google Translate API** to facilitate seamless translation of queries and responses. 
