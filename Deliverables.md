@@ -6,7 +6,8 @@
 3. **Use Case Diagram**: [[Link to diagram]](https://drive.google.com/file/d/1PLLxRvsTfrT-of0aEZKeDr4Th42QKQyY/view?usp=sharing)
 4. **Sequence Flow Diagram**: [[Link to diagram]](https://drive.google.com/file/d/1xd-vrH_DvAQEfTwEp-3BXLdupH20L8wg/view?usp=sharing)
 5. **Code Repository**: [[Link to GitHub repo]](https://github.com/delia1205/-WADe-Project.git)
-6. **Test Results**: [Link to test report]
+6. **OpenAPI Specifications for APIs** - can be accessed when running the API and going to the /api-docs route. [[Link for screenshots]](https://drive.google.com/drive/folders/1-9PuBH7uyP3rqyBFF4U4-950YeWt2fpo?usp=sharing)
+7. **Test Results**: [Link to test report]
 
 
 ### **Tags**
