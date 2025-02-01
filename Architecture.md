@@ -57,6 +57,11 @@ The system context diagram provides a high-level view of the interactions betwee
 - Public GraphQL API Systems: External APIs that the platform queries to retrieve data.
 - Google Firebase Storage System: Stores user profile pictures and other media.
 
+
+#### Container Diagram:
+![container](https://github.com/user-attachments/assets/55887eab-9de1-4750-b87d-2ad41a6dacd7)
+
+
 ### **Key Architectural Benefits**
 - **Modular and Scalable**: The service-oriented architecture allows easy integration with new GraphQL APIs and additional NLP improvements.
 - **Multi-Lingual Support**: The integration with Google Translate API ensures accessibility for a global user base.
