@@ -1,4 +1,6 @@
-## Deliverables
+# GAIT Project Wiki - by A&D Web Solutions
+
+
 1. **Architecture Diagram**: [Link to diagram]
 2. **C4 Model Diagrams**: [Link to diagrams]
 3. **Use Case Diagram**: [Link to diagram]
