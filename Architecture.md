@@ -41,6 +41,22 @@ The GAIT system is composed of three major layers: **User Interface (UI), Proces
    - The API response is processed by the **Result Formatter**, structuring it into a readable format.
    - The formatted result is displayed on the UI.
 
+#### System Context Diagram:
+![system-context](https://github.com/user-attachments/assets/5eb103f1-22a0-4ae3-a0e7-d54fd1d2eda5)
+
+
+### **System Context Overview**
+The system context diagram provides a high-level view of the interactions between the GAIT platform and external systems. Here’s a breakdown of the key components and their interactions:
+
+- AAD GAIT Platform User: The end-user interacts with the platform through a React application, performing actions like authentication, querying, and profile updates.
+- React Application: The front-end interface that handles user interactions, including voice and text input, and displays query results.
+- Google Speech-to-Text System: Converts user voice input into text for processing.
+- Google Translate System: Translates user text input into the preferred language if necessary.
+- AAD GAIT Platform System: The core platform system that includes the UI, NLU component, query generator, and integrator APIs.
+- Database (MongoDB): Stores user profile information, query history, and bookmarked results.
+- Public GraphQL API Systems: External APIs that the platform queries to retrieve data.
+- Google Firebase Storage System: Stores user profile pictures and other media.
+
 ### **Key Architectural Benefits**
 - **Modular and Scalable**: The service-oriented architecture allows easy integration with new GraphQL APIs and additional NLP improvements.
 - **Multi-Lingual Support**: The integration with Google Translate API ensures accessibility for a global user base.
