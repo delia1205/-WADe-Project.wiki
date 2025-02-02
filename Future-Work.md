@@ -12,17 +12,7 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 
 ---
 
-#### 2. **Support for Multiple Languages**
-   - **Expanded Language Support**:
-     - Future work could involve translation via the Google Translate API or integrating additional translation services or developing custom language models to handle languages with unique grammatical structures or dialects.
-   - **Language-Specific Optimizations**:
-     - Implement language-specific optimizations to improve the accuracy of natural language understanding (NLU) for non-English queries. For example, languages like Japanese or Arabic may require specialized tokenization or parsing techniques.
-   - **Localization**:
-     - Provide localized user interfaces and error messages to make the platform more accessible to non-English-speaking users. This includes translating UI elements, help documentation, and system prompts.
-
----
-
-#### 3. **Integration with More GraphQL APIs**
+#### 2. **Integration with More GraphQL APIs**
    - **Broader API Support**:
      - Expand the range of supported GraphQL APIs to include more public APIs (e.g., GitHub, Shopify, SpaceX) as well as private APIs. This will increase the platform’s versatility and make it useful for a wider range of industries and applications.
    - **Dynamic API Configuration**:
@@ -32,7 +22,7 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 
 ---
 
-#### 4. **Performance Optimization**
+#### 3. **Performance Optimization**
    - **Query Execution Speed**:
      - Optimize the query generation and execution pipeline to reduce latency. This could involve parallelizing API requests, optimizing the NLU module, and improving the efficiency of the GraphQL introspection service.
    - **Caching Mechanisms**:
@@ -40,7 +30,7 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 
 ---
 
-#### 5. **Improved User Experience**
+#### 4. **Improved User Experience**
    - **Error Handling and Troubleshooting**:
      - Provide more informative error messages and troubleshooting guides to help users resolve issues quickly. For example, if a query fails due to an invalid API key, the system could guide the user through the process of updating their credentials.
    - **Personalization**:
@@ -48,17 +38,18 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 
 ---
 
-#### 6. **Security and Privacy Enhancements**
+#### 5. **Security and Privacy Enhancements**
    - **Data Encryption**:
      - Implement end-to-end encryption for sensitive data, such as user credentials and API keys, to ensure privacy and security.
 
 ---
 
-#### 7. **Integration with Other Technologies**
+#### 6. **Integration with Other Technologies**
    - **Chatbot Integration**:
      - Integrate GAIT with popular chatbot platforms (e.g., Slack, Microsoft Teams) to allow users to interact with GraphQL APIs directly within their preferred messaging apps.
    - **Voice Assistants**:
-     - Extend support for voice assistants like Amazon Alexa or Google Assistant, enabling users to perform queries using voice commands on smart devices.
+     -
+ Extend support for voice assistants like Amazon Alexa or Google Assistant, enabling users to perform queries using voice commands on smart devices.
 
 ---
 
