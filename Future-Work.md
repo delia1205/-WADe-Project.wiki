@@ -12,9 +12,9 @@ While GAIT provides a solid foundation for natural language interaction with Gra
 
 ---
 
-#### 2. **Support for Additional Languages**
+#### 2. **Support for Multiple Languages**
    - **Expanded Language Support**:
-     - While GAIT currently supports translation via the Google Translate API, future work could involve integrating additional translation services or developing custom language models to handle languages with unique grammatical structures or dialects.
+     - Future work could involve translation via the Google Translate API or integrating additional translation services or developing custom language models to handle languages with unique grammatical structures or dialects.
    - **Language-Specific Optimizations**:
      - Implement language-specific optimizations to improve the accuracy of natural language understanding (NLU) for non-English queries. For example, languages like Japanese or Arabic may require specialized tokenization or parsing techniques.
    - **Localization**:
