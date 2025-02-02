@@ -2,10 +2,98 @@
 
 
 - How the system was built:
-  - Frontend: React Application.
   - Backend: Query Generator API, Integrator API.
   - APIs used: Google Speech-to-Text, Google Translate, Public GraphQL APIs.
 - Tags: project, infoiasi, wade, web
+
+---
+
+## Frontend Implementation
+
+The frontend of the GAIT system is built using **React**, a popular JavaScript library for building user interfaces. The implementation focuses on creating a seamless and intuitive user experience, with features like voice input, multi-lingual support, and user authentication. Below is an overview of the key components and their implementation.
+
+### **App Component**
+The `App` component serves as the entry point for the React application. It uses **React Router** to manage navigation between different pages and routes. The `UserContextProvider` wraps the entire application, providing global state management for user authentication and profile data.
+
+```javascript
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import QueryPage from "./pages/QueryPage";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import TutorialPage from "./pages/TutorialPage";
+import UserContextProvider from "./hooks/context";
+import UserProfile from "./pages/UserProfile";
+import SignInPage from "./pages/SignInPage";
+import NotFound from "./pages/NotFound";
+import PrivateRoutes from "./components/PrivateRoutes";
+import ResultsPage from "./pages/ResultsPage";
+
+function App() {
+  return (
+    <div className="App">
+      <BrowserRouter>
+        <UserContextProvider>
+          <Routes>
+            <Route path="*" element={<NotFound />} />
+            <Route path="/" element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="tutorial" element={<TutorialPage />} />
+              <Route path="sign-in" element={<SignInPage />} />
+              <Route element={<PrivateRoutes />}>
+                <Route path="query" element={<QueryPage />} />
+                <Route path="profile" element={<UserProfile />} />
+                <Route path="result" element={<ResultsPage />} />
+              </Route>
+            </Route>
+          </Routes>
+        </UserContextProvider>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+export default App;
+```
+
+- **React Router**: Manages navigation between pages like `HomePage`, `QueryPage`, `UserProfile`, and `SignInPage`.
+- **PrivateRoutes**: Ensures that certain routes (e.g., `QueryPage`, `UserProfile`) are only accessible to authenticated users.
+- **UserContextProvider**: Provides global state management for user authentication and profile data.
+
+### **Authentication and Private Routes**
+The `PrivateRoutes` component ensures that only authenticated users can access certain routes. It checks the user's authentication status using the `useAuth` hook and redirects unauthenticated users to the sign-in page.
+
+```javascript
+import { Outlet, Navigate } from "react-router-dom";
+import { useAuth } from "../hooks/context.js";
+
+const PrivateRoutes = () => {
+  const { userData } = useAuth();
+  return userData.email !== "" ? <Outlet /> : <Navigate to="/sign-in" />;
+};
+export default PrivateRoutes;
+```
+
+- **useAuth Hook**: Retrieves the user's authentication status from the global context.
+- **Navigate**: Redirects unauthenticated users to the sign-in page.
+
+### **Layout Component**
+The `Layout` component defines the structure of the application, including the navigation bar and dropdown menu. It dynamically adjusts the navigation links based on the user's authentication status.
+
+### **User Context and Authentication**
+The `UserContextProvider` manages the global state for user authentication, including login, registration, and logout functionality. It uses **localStorage** to persist user data across sessions.
+
+### **QueryPage Component**
+The `QueryPage` component allows users to submit queries via text or voice input. It uses the **webkitSpeechRecognition** API for voice input and sends the query to the backend for processing.
+
+### **SignInPage Component**
+The `SignInPage` component handles user authentication, including login and registration. It uses the `useAuth` hook to manage authentication state and provides form validation for email and password fields.
+
+- **Form Validation**: Validates email, password, and confirm password fields.
+- **Login and Registration**: Handles user authentication using the `useAuth` hook.
+
+### **UserProfile Component**
+The `UserProfile` component allows users to manage their profile, including updating their profile picture, changing their password, and viewing their query history and saved results.
 
 ---
 
