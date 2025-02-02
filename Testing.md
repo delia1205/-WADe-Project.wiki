@@ -112,6 +112,7 @@ The **Integration API** undergoes rigorous testing to verify its ability to proc
 
 
 **Screenshot**:
+
 ![tests-integrator](https://github.com/user-attachments/assets/d5bc0567-2ed1-4bce-94aa-48c6250a0684)
 
 ---
