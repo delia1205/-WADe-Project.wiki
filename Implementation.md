@@ -2,7 +2,7 @@
 
 
 - TO DO:
-  - Backend: Query Generator API, Integrator API.
+  - Backend: Query Generator API.
   - APIs used: Google Speech-to-Text, Google Translate, Public GraphQL APIs.
 
 ---
@@ -96,11 +96,7 @@ The `UserProfile` component allows users to manage their profile, including upda
 
 ---
 
-For the **Implementation** section in the GitHub Wiki, you could write the following about the **Integrator API**:  
-
----
-
-## **Integrator API**  
+## Backend Implementation: **Integrator API**  
 
 The **Integrator API** serves as the middleware that connects GAIT with various external data sources, including **GraphQL APIs, SPARQL endpoints, and RDF data sources**. It enables the system to execute dynamic queries against multiple API architectures and return structured results to the user interface.  
 
@@ -241,6 +237,55 @@ The sequence diagram below outlines the end-to-end flow of a user query in the G
 3. The query is executed against external GraphQL APIs, and the results are translated (if needed) and displayed to the user.
 4. The user can optionally bookmark or download the results for future use.
 
+---
+
+## **APIs Used in GAIT**  
+
+The GAIT system leverages several external APIs to enhance functionality, including **Google Speech-to-Text API, Google Translate API, and Public GraphQL APIs**. These APIs play a critical role in enabling natural language processing, multilingual support, and seamless interaction with GraphQL data sources.  
+
+### **1. Google Speech-to-Text API**  
+The **Google Speech-to-Text API** enables **voice-based interaction** within GAIT, allowing users to dictate their queries instead of typing them manually.  
+
+- When a user **submits a voice query**, the **frontend captures the audio input** and sends it to the Google Speech-to-Text API.  
+- The API **transcribes the speech into text**, which is then processed by the **Natural Language Understanding (NLU) module** to extract query intent.  
+- The converted text is subsequently used to **generate a structured GraphQL query**.  
+
+### **2. Google Translate API**  
+To support **multilingual queries**, GAIT integrates the **Google Translate API**, enabling users to interact with GraphQL APIs in various languages.  
+
+- If a user submits a **query in a non-English language**, the system automatically detects the language and translates it into English before processing.  
+- This ensures compatibility with GraphQL APIs, which typically expect English-based queries.  
+- The API also translates **API responses** into the user’s preferred language, making results more accessible.  
+
+### **3. Public GraphQL APIs**  
+GAIT is designed to interact with **various public GraphQL APIs**, enabling users to query real-world datasets without manually crafting GraphQL queries.  
+
+Currently, GAIT integrates with the following **public GraphQL APIs**:  
+
+- **SpaceX API** – Retrieves data on past and upcoming space launches.  
+- **Countries API** – Provides country-related information such as names, continents, and languages.  
+- **TMDb API** – Fetches movie and TV show data from The Movie Database (TMDb).  
+
+**Example GraphQL query to SpaceX API:**  
+```graphql
+{
+  launchesPast(limit: 5) {
+    mission_name
+    launch_date_local
+  }
+}
+```  
+**Example JSON response:**  
+```json
+{
+  "launchesPast": [
+    {
+      "mission_name": "Starlink-15 (v1.0)",
+      "launch_date_local": "2020-10-24T11:31:00-04:00"
+    }
+  ]
+}
+```  
 ---
 
 ### **Tags**
