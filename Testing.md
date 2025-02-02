@@ -109,6 +109,11 @@ The **Integration API** undergoes rigorous testing to verify its ability to proc
       assert response.status_code == 400
       assert response.json == {"error": "Unsupported API"}
   ```
+
+
+**Screenshot**:
+![tests-integrator](https://github.com/user-attachments/assets/d5bc0567-2ed1-4bce-94aa-48c6250a0684)
+
 ---
 
 ## **Tags**
