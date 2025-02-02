@@ -169,7 +169,7 @@ To improve usability, the Integrator API is documented using **Swagger**, provid
 
 ---
 
-## Sequence Diagram: Full Query Flow with Voice, Translation, and Bookmarking
+## Sequence Diagram: Full Query Flow with Voice
 
 The sequence diagram below outlines the end-to-end flow of a user query in the GAIT system, starting from user authentication to displaying results and optional bookmarking or downloading. The diagram highlights the interactions between the user, the React application, backend APIs, and external services like Google Speech-to-Text, Google Translate, and public GraphQL APIs.
 
