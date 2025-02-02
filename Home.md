@@ -12,10 +12,6 @@ The **GAIT (GraphQL API Interactive Tool)** project aims to develop a web-based 
 - Users can input queries in **plain text or voice commands**.
 - The system uses **Natural Language Processing (NLP)** to interpret user requests and convert them into valid GraphQL queries.
 
-### 🌍 **Multi-Lingual Support**
-- The tool supports **multiple languages**, allowing users to interact in their preferred language.
-- Integration with **Google Translate API** ensures seamless translation of queries and responses.
-
 ### 🎙️ **Voice Input**
 - Integration with **Google Speech-to-Text API** enables users to speak their queries, which are then converted into text for processing.
 
@@ -44,7 +40,6 @@ The **GAIT (GraphQL API Interactive Tool)** project aims to develop a web-based 
 - **Backend**: Node.js and Python for handling API requests and processing.
 - **APIs**:
   - 🔊 **Google Speech-to-Text API**: For converting voice input to text.
-  - 🌎 **Google Translate API**: For multi-lingual support.
   - 📡 **Public GraphQL APIs**: For fetching data (e.g., GitHub, SpaceX).
 - **Database**: 🗄️ MongoDB for storing **user profiles, query history, and bookmarks**.
 
