@@ -3,7 +3,6 @@
 
 - TO DO:
   - Backend: Query Generator API.
-  - APIs used: Google Speech-to-Text, Google Translate, Public GraphQL APIs.
 
 ---
 
