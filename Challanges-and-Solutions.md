@@ -9,9 +9,6 @@ One of the primary difficulties was ensuring that the system correctly interpret
 **Solution:**
 To address this, we integrated a **Natural Language Understanding (NLU) module** that leverages machine learning models trained on diverse datasets.
 
-### **Challenge: Multi-Lingual Support**
-Handling multiple languages posed a challenge in both query processing and response interpretation. Different languages have unique structures that could affect translation accuracy. As a **solution**, we integrated **Google Translate API** to facilitate seamless translation of queries and responses. 
-
 ### **Challenge: Voice Input Processing**
 Recognizing and converting voice queries into structured text while maintaining accuracy was a significant challenge, especially with variations in accents and speech patterns. The **solution** we settled on was to utilize **Google Speech-to-Text API**, which provides high accuracy in voice recognition. 
 
