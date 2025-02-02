@@ -96,6 +96,84 @@ The `UserProfile` component allows users to manage their profile, including upda
 
 ---
 
+For the **Implementation** section in the GitHub Wiki, you could write the following about the **Integrator API**:  
+
+---
+
+## **Integrator API**  
+
+The **Integrator API** serves as the middleware that connects GAIT with various external data sources, including **GraphQL APIs, SPARQL endpoints, and RDF data sources**. It enables the system to execute dynamic queries against multiple API architectures and return structured results to the user interface.  
+
+### **Core Functionalities**  
+
+1. **GraphQL Query Execution**  
+   - The API allows users to execute GraphQL queries on **public GraphQL endpoints**, such as:  
+     - **SpaceX API** – Provides data on past and upcoming space launches.  
+     - **Countries API** – Retrieves country-related information, including names, codes, and continent details.  
+     - **TMDb API** – Fetches movie and TV show data from The Movie Database (TMDb).  
+   - Requests are sent via the **RequestsHTTPTransport** module from the `gql` library, ensuring efficient execution of queries.  
+   - The API dynamically routes requests to the appropriate GraphQL endpoint based on user input.  
+
+2. **SPARQL Query Execution**  
+   - The API supports **SPARQL queries** for linked data sources, particularly **DBpedia**, which provides structured Wikipedia data.  
+   - Using the **SPARQLWrapper** library, it submits queries to a SPARQL endpoint and retrieves results in JSON format.  
+   - This enables integration with **semantic web data**, broadening the range of accessible information.  
+
+### **API Endpoints**  
+
+The **Integrator API** exposes two primary endpoints for handling different types of queries:  
+
+1. **`/graphql-query` (POST)**  
+   - Accepts a **GraphQL query** and the target **API name**.  
+   - Routes the request to the correct GraphQL API and returns the structured response.  
+   - Example request:  
+     ```json
+     {
+       "query": "{ launchesPast(limit: 5) { mission_name launch_date_local } }",
+       "api_name": "spacex"
+     }
+     ```
+   - Example response:  
+     ```json
+     {
+       "launchesPast": [
+         {
+           "mission_name": "Starlink-15 (v1.0)",
+           "launch_date_local": "2020-10-24T11:31:00-04:00"
+         }
+       ]
+     }
+     ```  
+
+2. **`/sparql-query` (POST)**  
+   - Accepts a **SPARQL query** and the target **SPARQL API name**.  
+   - Currently supports **DBpedia** as the default SPARQL endpoint.  
+   - Example request:  
+     ```json
+     {
+       "query": "SELECT ?subject ?predicate ?object WHERE { ?subject ?predicate ?object } LIMIT 10",
+       "api_name": "dbpedia"
+     }
+     ```
+   - Example response:  
+     ```json
+     {
+       "results": [
+         {
+           "subject": "http://dbpedia.org/resource/Albert_Einstein",
+           "predicate": "http://dbpedia.org/ontology/birthPlace",
+           "object": "http://dbpedia.org/resource/Germany"
+         }
+       ]
+     }
+     ```  
+
+### **Swagger API Documentation**  
+
+To improve usability, the Integrator API is documented using **Swagger**, providing an interactive interface for testing endpoints and exploring request/response formats.  
+
+---
+
 ## Sequence Diagram: Full Query Flow with Voice, Translation, and Bookmarking
 
 The sequence diagram below outlines the end-to-end flow of a user query in the GAIT system, starting from user authentication to displaying results and optional bookmarking or downloading. The diagram highlights the interactions between the user, the React application, backend APIs, and external services like Google Speech-to-Text, Google Translate, and public GraphQL APIs.
