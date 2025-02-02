@@ -23,13 +23,12 @@ The GAIT system is composed of three major layers: **User Interface (UI), Proces
 3. **API Integration Layer**
    - **API Integrator**: Manages requests to external GraphQL APIs, ensuring efficient data retrieval and error handling.
    - **Authentication Module**: Handles user authentication where necessary for accessing restricted GraphQL endpoints.
-   - **External APIs**: Includes services such as **Google Speech-to-Text API** (for voice input processing) and **Google Translate API** (for multi-lingual support).
+   - **External APIs**: Includes services such as **Google Speech-to-Text API** (for voice input processing).
 
 ### **System Workflow**
 1. **User Input Processing**
    - The user submits a query via text or voice.
    - If voice input is used, it is converted to text using the **Google Speech-to-Text API**.
-   - If the input language is different from English, the **Google Translate API** translates it before processing.
 
 2. **Query Generation**
    - The **NLU Module** extracts key information and determines the user’s intent.
@@ -51,7 +50,6 @@ The system context diagram provides a high-level view of the interactions betwee
 - AAD GAIT Platform User: The end-user interacts with the platform through a React application, performing actions like authentication, querying, and profile updates.
 - React Application: The front-end interface that handles user interactions, including voice and text input, and displays query results.
 - Google Speech-to-Text System: Converts user voice input into text for processing.
-- Google Translate System: Translates user text input into the preferred language if necessary.
 - AAD GAIT Platform System: The core platform system that includes the UI, NLU component, query generator, and integrator APIs.
 - Database (MongoDB): Stores user profile information, query history, and bookmarked results.
 - Public GraphQL API Systems: External APIs that the platform queries to retrieve data.
@@ -64,7 +62,6 @@ The system context diagram provides a high-level view of the interactions betwee
 
 ### **Key Architectural Benefits**
 - **Modular and Scalable**: The service-oriented architecture allows easy integration with new GraphQL APIs and additional NLP improvements.
-- **Multi-Lingual Support**: The integration with Google Translate API ensures accessibility for a global user base.
 - **Flexible Input Handling**: Supports both text and voice-based interactions for a seamless user experience.
 - **Efficient Query Processing**: The introspection service ensures that GraphQL queries are constructed dynamically and accurately.
 
