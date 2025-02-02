@@ -278,12 +278,28 @@ Currently, GAIT integrates with the following **public GraphQL APIs**:
 **Example JSON response:**  
 ```json
 {
-  "launchesPast": [
-    {
-      "mission_name": "Starlink-15 (v1.0)",
-      "launch_date_local": "2020-10-24T11:31:00-04:00"
-    }
-  ]
+    "launchesPast": [
+        {
+            "launch_date_local": "2006-03-25T10:30:00+12:00",
+            "mission_name": "FalconSat"
+        },
+        {
+            "launch_date_local": "2007-03-21T13:10:00+12:00",
+            "mission_name": "DemoSat"
+        },
+        {
+            "launch_date_local": "2008-08-03T15:34:00+12:00",
+            "mission_name": "Trailblazer"
+        },
+        {
+            "launch_date_local": "2008-09-28T11:15:00+12:00",
+            "mission_name": "RatSat"
+        },
+        {
+            "launch_date_local": "2009-07-13T15:35:00+12:00",
+            "mission_name": "RazakSat"
+        }
+    ]
 }
 ```  
 ---
