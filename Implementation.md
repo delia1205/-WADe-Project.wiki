@@ -1,10 +1,9 @@
 # GAIT Project Wiki - by A&D Web Solutions
 
 
-- How the system was built:
+- TO DO:
   - Backend: Query Generator API, Integrator API.
   - APIs used: Google Speech-to-Text, Google Translate, Public GraphQL APIs.
-- Tags: project, infoiasi, wade, web
 
 ---
 
@@ -167,4 +166,4 @@ The sequence diagram below outlines the end-to-end flow of a user query in the G
 ---
 
 ### **Tags**
-`project`, `infoiasi`, `wade`, `web`, `sequence-diagram`, `query-flow`
+`project`, `infoiasi`, `wade`, `web`, `sequence-diagram`, `query-flow`, `react`, `python`, `javascript`, `nodejs`, `implementation`, `code`
