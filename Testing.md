@@ -115,6 +115,23 @@ The **Integration API** undergoes rigorous testing to verify its ability to proc
 
 ![tests-integrator](https://github.com/user-attachments/assets/d5bc0567-2ed1-4bce-94aa-48c6250a0684)
 
+**Backend API Tests**:
+
+#### ✅ **GraphQL Query Execution**
+This test submits a natural language query and verifies that the correct GraphQL response is returned.
+
+**Expected Behavior:** The API should return a 200 OK response with both query and response fields.
+
+**Example Test Case:**
+ ```python
+  def test_graphql_query(client):
+      response = client.post('/query', json={'user_input': 'What is the capital of France?'})
+      assert response.status_code == 200
+      data = response.json()
+      assert 'query' in data
+      assert 'response' in data
+ ```
+
 ---
 
 ## **Tags**
