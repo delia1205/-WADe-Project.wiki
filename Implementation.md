@@ -1,11 +1,5 @@
 # GAIT Project Wiki - by A&D Web Solutions
 
-
-- TO DO:
-  - Backend: Query Generator API.
-
----
-
 ## Frontend Implementation
 
 The frontend of the GAIT system is built using **React**, a popular JavaScript library for building user interfaces. The implementation focuses on creating a seamless and intuitive user experience, with features like voice input, multi-lingual support, and user authentication. Below is an overview of the key components and their implementation.
@@ -166,6 +160,152 @@ The **Integrator API** exposes two primary endpoints for handling different type
 ### **Swagger API Documentation**  
 
 To improve usability, the Integrator API is documented using **Swagger**, providing an interactive interface for testing endpoints and exploring request/response formats.  
+
+---
+
+# Query Generator API - Backend Documentation
+
+## Overview
+
+The **Query Generator API** is responsible for generating GraphQL queries based on natural language input. It processes user queries, maps them to appropriate GraphQL APIs, and returns structured data.
+
+---
+
+## 📌 Features
+
+- **Natural Language Query Interpretation**: Converts user input into GraphQL queries.
+- **Multilingual Support**: Handles English, Romanian, and German.
+- **GraphQL Query Execution**: Sends requests to GraphQL APIs and returns structured results.
+- **SPARQL Query Storage**: Saves queries and responses in RDF format.
+- **API-agnostic Design**: Supports multiple GraphQL endpoints.
+
+---
+
+## 🏗️ API Endpoints
+
+### 🔹 Process Natural Language Query
+
+**Endpoint:** `POST /query`
+
+**Description:** Converts a natural language query into a GraphQL query and returns results.
+
+#### **Request Body:**
+
+```json
+{
+  "user_input": "What is the capital of France?"
+}
+```
+
+#### **Response:**
+
+```json
+{
+  "query": "{ country(code: \"FR\") { name capital currency languages { name } } }",
+  "response": {
+    "data": {
+      "country": {
+        "name": "France",
+        "capital": "Paris",
+        "currency": "EUR",
+        "languages": [{ "name": "French" }]
+      }
+    }
+  },
+  "link": "http://localhost:5001/query/8a056e1a-3897-4440-a391-a3d291c1de8c"
+}
+```
+
+---
+
+### 🔹 Retrieve Stored Queries
+
+**Endpoint:** `GET /queries`
+
+**Description:** Returns a list of stored query IDs.
+
+#### **Response:**
+
+```json
+[
+  { "queryID": "http://localhost:5001/query/8a056e1a-3897-4440-a391-a3d291c1de8c" },
+  { "queryID": "http://localhost:5001/query/3faa5b9b-8f81-401b-b5dd-8955fbeda615" }
+]
+```
+
+---
+
+### 🔹 Execute SPARQL Query
+
+**Endpoint:** `POST /sparql`
+
+**Description:** Executes a SPARQL query on stored RDF data.
+
+#### **Request Body:**
+
+```json
+{
+  "query": "PREFIX ex: <http://example.org/queries#> SELECT ?userQuery WHERE { ?query ex:userQuery ?userQuery . }"
+}
+```
+
+#### **Response:**
+
+```json
+[
+  { "userQuery": "What is the capital of France?" },
+  { "userQuery": "Capital of Germany?" }
+]
+```
+
+---
+
+## 🛠️ Setup Instructions
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.wiki.git
+cd YOUR_REPO.wiki
+```
+
+### 2️⃣ Run the Backend with Docker
+
+```bash
+docker-compose up --build
+```
+
+### 3️⃣ Run Tests
+
+```bash
+docker-compose exec backend pytest tests.py
+```
+
+---
+
+## 📌 Supported GraphQL APIs
+
+| API Name  | Base URL                              |
+| --------- | ------------------------------------- |
+| Countries | `https://countries.trevorblades.com/` |
+| SpaceX    | `https://api.spacex.land/graphql/`    |
+
+---
+
+## 📝 Contributing
+
+- Fork the repository.
+- Create a feature branch.
+- Commit your changes.
+- Submit a pull request.
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+🔥 Now you're ready to use the **Query Generator API**! 🚀
 
 ---
 
