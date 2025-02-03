@@ -132,6 +132,34 @@ This test submits a natural language query and verifies that the correct GraphQL
       assert 'response' in data
  ```
 
+#### ✅ **RDF Retrieval**
+This test retrieves RDF data in Turtle format and verifies its correctness.
+
+**Expected Behavior:** The API should return a 200 OK response with RDF data starting with @prefix.
+
+**Example Test Case:**
+```python
+def test_rdf_retrieval(client):
+    response = client.get('/rdf?format=turtle')
+    assert response.status_code == 200
+    assert response.text.startswith("@prefix")
+```
+
+#### ✅ **SPARQL Query Execution**
+This test executes a sample SPARQL query and verifies the results.
+
+**Expected Behavior:** The API should return a 200 OK response with query results.
+
+**Example Test Case:**
+```python
+def test_sparql_query(client):
+    sparql_query = {
+        "query": "PREFIX ex: <http://example.org/queries#> SELECT ?userQuery WHERE { ?query ex:userQuery ?userQuery . }"
+    }
+    response = client.post('/sparql', json=sparql_query)
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data) > 0
 ---
 
 ## **Tags**
