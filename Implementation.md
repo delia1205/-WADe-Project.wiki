@@ -265,8 +265,8 @@ The **Query Generator API** is responsible for generating GraphQL queries based 
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.wiki.git
-cd YOUR_REPO.wiki
+git clone https://github.com/delia1205/-WADe-Project.git
+cd -WADe-Project
 ```
 
 ### 2️⃣ Run the Backend with Docker
