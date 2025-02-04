@@ -109,7 +109,7 @@ The **Integration API** undergoes rigorous testing to verify its ability to proc
 
 ![tests-integrator](https://github.com/user-attachments/assets/d5bc0567-2ed1-4bce-94aa-48c6250a0684)
 
-**Backend API Tests**:
+## **Backend API Tests**:
 
 #### ✅ **GraphQL Query Execution**
 This test submits a natural language query and verifies that the correct GraphQL response is returned.
