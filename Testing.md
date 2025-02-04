@@ -1,11 +1,5 @@
 # GAIT Project Wiki - by A&D Web Solutions
 
-TO BE ADDED:
-- Test cases and results.
-- Validation of natural language processing and API integration.
-
----
-
 ## **Testing the Integration API**  
 
 The **Integration API** undergoes rigorous testing to verify its ability to process GraphQL and SPARQL queries accurately while handling various edge cases. The test suite, implemented using **pytest**, focuses on key aspects such as **successful API responses, missing parameters, and unsupported APIs**.  
